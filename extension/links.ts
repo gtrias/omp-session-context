@@ -1,6 +1,6 @@
 /** GitHub PR/issue, GitLab MR and Linear issue URLs in message text. */
 
-export type LinkKind = "github" | "gitlab" | "linear";
+type LinkKind = "github" | "gitlab" | "linear";
 
 export interface SessionLink {
 	key: string;
@@ -19,7 +19,7 @@ export interface LinkDetails {
 	state: string;
 }
 
-export const PATTERNS: Array<{ kind: LinkKind; re: RegExp }> = [
+const PATTERNS: Array<{ kind: LinkKind; re: RegExp }> = [
 	{ kind: "github", re: /https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/(pull|issues)\/(\d+)/g },
 	{ kind: "gitlab", re: /https:\/\/gitlab\.com\/([\w./-]+?)\/-\/merge_requests\/(\d+)/g },
 	{ kind: "linear", re: /https:\/\/linear\.app\/[\w-]+\/issue\/([A-Z][A-Z0-9]*-\d+)/g },
