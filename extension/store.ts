@@ -8,7 +8,7 @@ import type { SessionSummary, TestRun } from "./summary.ts";
  * (`sessions.jsonl`, latest line per session wins). Every write is best effort: OMP never fails because of it.
  */
 
-export interface ContextLink {
+interface ContextLink {
 	label: string;
 	url: string;
 	kind: string;
@@ -72,12 +72,12 @@ export function contextDir(env: NodeJS.ProcessEnv = process.env): string {
 	return join(env.XDG_STATE_HOME || join(homedir(), ".local", "state"), "omp-session-context");
 }
 
-export function contextFileName(terminalId: string): string {
+function contextFileName(terminalId: string): string {
 	return `${terminalId.replace(/[^\w.-]/g, "_")}.json`;
 }
 
 /** Label a launcher can set on a terminal it starts with `hc run --no-parent`, to still name the terminal it came from. */
-export const PARENT_LABEL = "session-context.parent";
+const PARENT_LABEL = "session-context.parent";
 
 /** The terminal this one was started from, out of `hc get <terminal>`: herdr-core's parent, else the launcher's label. */
 export function parentTerminal(hcGet: unknown): string | null {
